@@ -168,15 +168,23 @@ async def modo_clips(cantidad: int) -> None:
                         decision = await future
                         
                         if decision["accion"] == "aprobar":
-                            if red == "tiktok":
-                                from config import TIKTOK_ACCESS_TOKEN
-                                resultado = await loop.run_in_executor(
-                                    None, publicar_video, TIKTOK_ACCESS_TOKEN, ruta, copy_actual
-                                )
-                                if resultado:
-                                    print(f"✅ Video subido a TikTok")
+                            from tools.publicador import publicar
+                            from agents.scheduler import obtener_proximo_horario
+                            fecha, hora = obtener_proximo_horario()
                             
-                            programar_post(red=red, copy=copy_actual)
+                            resultado = await publicar(
+                                formato="Reel",
+                                redes=["TikTok"],
+                                copy=copy_actual,
+                                archivo=ruta,
+                                fecha=fecha,
+                                hora=hora
+                            )
+                            if resultado:
+                                print(f"✅ Publicado en el publicador")
+                            
+                            programar_post(red="instagram", copy=copy_actual)
+                            programar_post(red="tiktok", copy=copy_actual)
                             aprobado_en_alguna_red = True
                             red_procesada = True
                         

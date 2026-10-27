@@ -54,3 +54,21 @@ def ver_programados() -> None:
         print(f"\n📌 {post['red'].upper()} — {post['fecha']} {post['horario']}")
         print(f"   Estado: {post['estado']}")
         print(f"   Copy: {post['copy'][:80]}...")
+
+def obtener_proximo_horario() -> tuple:
+    from datetime import datetime
+    hoy = datetime.now().strftime("%Y-%m-%d")
+    posts = cargar_programados()
+    horarios_usados = [p["horario"] for p in posts if p["fecha"] == hoy]
+    
+    for horario in HORARIOS_PUBLICACION:
+        if horario not in horarios_usados:
+            hora_dt = datetime.strptime(horario, "%H:%M")
+            ahora = datetime.now()
+            if hora_dt.hour > ahora.hour:
+                return hoy, horario
+    
+    # si no hay horario disponible hoy, programa para mañana
+    from datetime import timedelta
+    manana = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+    return manana, HORARIOS_PUBLICACION[0]

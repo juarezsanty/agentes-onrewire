@@ -9,22 +9,25 @@ def generar_copy(contenido: str, tipo: str = "noticia", video_path: str = None) 
     if tipo == "noticia":
         redes = ["instagram", "tiktok"]
     else:
-        redes = ["instagram", "tiktok", "youtube"]
+        redes = ["instagram"]  # para clips solo instagram, se usa en todas las redes via publicador
+
+    contenido_real = contenido
+    if video_path and tipo == "clip":
+        print(f"🎬 Analizando video una sola vez...")
+        prompt_analisis = """
+        Analizá este clip del podcast Onrewire sobre inteligencia artificial.
+        Describí en detalle qué se habla en el video, los temas principales,
+        frases importantes y el contexto general. Sé específico y detallado.
+        """
+        analisis = analizar_video(video_path, prompt_analisis)
+        if analisis:
+            contenido_real = analisis
+            print(f"✅ Video analizado, generando copies...")
 
     copies = {}
     for red in redes:
         print(f"Generando copy para {red}...")
-        if video_path and tipo == "clip":
-            prompt = f"""
-            Analizá este clip del podcast Onrewire sobre inteligencia artificial.
-            Generá un copy para {red} basándote en el contenido real del video.
-            
-            Seguí estas reglas del prompt base:
-            {open(f"prompts/copy_{red}.txt").read()}
-            """
-            copy = analizar_video(video_path, prompt)
-        else:
-            prompt = cargar_prompt(red, contenido)
-            copy = generar_texto(prompt)
+        prompt = cargar_prompt(red, contenido_real)
+        copy = generar_texto(prompt)
         copies[red] = copy
     return copies
