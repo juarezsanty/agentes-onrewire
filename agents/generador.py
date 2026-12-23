@@ -1,7 +1,8 @@
 from tools.gemini import generar_texto, analizar_video
 
-def cargar_prompt(red: str, contenido: str) -> str:
-    with open(f"prompts/copy_{red}.txt", "r", encoding="utf-8") as f:
+def cargar_prompt(red: str, contenido: str, tipo: str = "clip") -> str:
+    archivo = f"prompts/noticia_{red}.txt" if tipo == "noticia" else f"prompts/copy_{red}.txt"
+    with open(archivo, "r", encoding="utf-8") as f:
         prompt = f.read()
     return prompt.replace("{contenido}", contenido)
 
@@ -27,7 +28,7 @@ def generar_copy(contenido: str, tipo: str = "noticia", video_path: str = None) 
     copies = {}
     for red in redes:
         print(f"Generando copy para {red}...")
-        prompt = cargar_prompt(red, contenido_real)
+        prompt = cargar_prompt(red, contenido_real, tipo)
         copy = generar_texto(prompt)
         copies[red] = copy
     return copies

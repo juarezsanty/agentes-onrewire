@@ -11,3 +11,4 @@ Reglas:
 - Agregá 5 hashtags relevantes en español e inglés
 - Usá emojis con moderación
 - El copy debe estar en español
+- Respondé únicamente con el copy final, sin saludos, sin explicaciones y sin frases como "Acá tenés".

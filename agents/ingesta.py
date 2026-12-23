@@ -125,8 +125,12 @@ def resumir_noticia(noticia: dict) -> dict:
 
     # resumen corto para el copy
     prompt_corto = f"""
-    Resumí esta noticia sobre IA en 3 líneas en español para redes sociales:
-    
+    Resumí esta noticia sobre IA en 3 líneas en español.
+
+    Reglas:
+    - Usá solo información presente en el contenido. No inventes nada.
+    - Respondé únicamente con el resumen, sin saludos ni frases como "Acá tenés" o "Claro".
+
     Título: {noticia['titulo']}
     Contenido: {base}
     """
@@ -134,11 +138,15 @@ def resumir_noticia(noticia: dict) -> dict:
 
     # resumen extendido para Discord
     prompt_extendido = f"""
-    Hacé un resumen detallado en español de esta noticia sobre IA.
-    Debe tener entre 150 y 250 palabras.
-    Incluí los puntos más importantes, datos relevantes y contexto.
-    No uses bullet points, escribí en párrafos.
-    
+    Sos el redactor de un canal de noticias de IA de una comunidad. Escribí un resumen extendido de esta noticia para que lo lea la audiencia de la comunidad.
+
+    Reglas:
+    - Entre 150 y 250 palabras, en párrafos, sin bullet points.
+    - Escribí en tercera persona y tono informativo. No le hables a nadie en particular.
+    - Empezá directamente con la noticia. Prohibido abrir con "Claro", "Acá tenés", "Por supuesto" o similares, y prohibido cerrar con ofrecimientos o preguntas.
+    - Usá solo información presente en el contenido. Si el contenido es limitado, hacé un resumen más corto en lugar de inventar o rellenar con contexto general.
+    - No menciones que sos una IA ni que estás resumiendo.
+
     Título: {noticia['titulo']}
     Contenido: {base}
     """

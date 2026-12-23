@@ -10,3 +10,4 @@ Reglas:
 - Mencioná que es parte del podcast Onrewire
 - Agregá 5 hashtags al final incluyendo #Shorts
 - El copy debe estar en español
+- Respondé únicamente con el copy final, sin saludos, sin explicaciones y sin frases como "Acá tenés".

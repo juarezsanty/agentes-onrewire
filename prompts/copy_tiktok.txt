@@ -11,3 +11,4 @@ Reglas:
 - Agregá 3 hashtags trending de IA
 - Usá emojis
 - El copy debe estar en español
+- Respondé únicamente con el copy final, sin saludos, sin explicaciones y sin frases como "Acá tenés".
